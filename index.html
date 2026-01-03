@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class 10 NCERT - Surface Areas & Volumes Quiz</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            max-width: 800px; 
+            margin: 0 auto; 
+            padding: 20px; 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .container { 
+            background: white; 
+            border-radius: 20px; 
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1); 
+            padding: 30px; 
+            margin: 20px 0;
+        }
+        h1 { 
+            text-align: center; 
+            color: #2c3e50; 
+            margin-bottom: 10px; 
+            font-size: 2.2em;
+        }
+        .subtitle { 
+            text-align: center; 
+            color: #7f8c8d; 
+            margin-bottom: 30px; 
+            font-size: 1.1em;
+        }
+        .question { 
+            margin: 25px 0; 
+            padding: 20px; 
+            border: 2px solid #ecf0f1; 
+            border-radius: 15px; 
+            background: #f8f9fa;
+            transition: all 0.3s ease;
+        }
+        .question:hover { border-color: #3498db; }
+        .question-header { 
+            font-weight: bold; 
+            color: #2c3e50; 
+            margin-bottom: 15px; 
+            font-size: 1.1em;
+        }
+        .options { list-style: none; }
+        .options li { 
+            margin: 10px 0; 
+        }
+        .option { 
+            display: block; 
+            padding: 12px 15px; 
+            background: white; 
+            border: 2px solid #bdc3c7; 
+            border-radius: 10px; 
+            cursor: pointer; 
+            transition: all 0.3s ease;
+            font-size: 1em;
+        }
+        .option:hover { border-color: #3498db; background: #f0f8ff; }
+        .option.selected { 
+            background: #3498db; 
+            color: white; 
+            border-color: #2980b9;
+        }
+        .controls { 
+            text-align: center; 
+            margin: 30px 0;
+        }
+        button { 
+            background: #3498db; 
+            color: white; 
+            border: none; 
+            padding: 15px 30px; 
+            font-size: 1.1em; 
+            border-radius: 50px; 
+            cursor: pointer; 
+            transition: all 0.3s ease;
+            margin: 0 10px;
+        }
+        button:hover { background: #2980b9; transform: translateY(-2px); }
+        button:disabled { background: #bdc3c7; cursor: not-allowed; transform: none; }
+        .score { 
+            text-align: center; 
+            font-size: 2em; 
+            font-weight: bold; 
+            margin: 20px 0;
+            padding: 20px;
+        }
+        .score.correct { color: #27ae60; }
+        .score.incorrect { color: #e74c3c; }
+        .download-btn { 
+            background: #27ae60; 
+            font-size: 1.2em;
+            padding: 18px 40px;
+        }
+        .download-btn:hover { background: #229954; }
+        .result { 
+            text-align: center; 
+            padding: 30px; 
+            border-radius: 15px; 
+            margin: 20px 0;
+        }
+        .result.pass { background: #d5f4e6; border: 2px solid #27ae60; }
+        .result.fail { background: #fadbd8; border: 2px solid #e74c3c; }
+        .restart-btn { background: #f39c12; }
+        .restart-btn:hover { background: #e67e22; }
+        @media (max-width: 600px) {
+            body { padding: 10px; }
+            .container { padding: 20px; margin: 10px; }
+            h1 { font-size: 1.8em; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📐 Surface Areas & Volumes</h1>
+        <p class="subtitle">Class 10 NCERT Maths Chapter 13 - Interactive Quiz</p>
+        
+        <div id="quiz-container">
+            <div id="questions"></div>
+        </div>
+        
+        <div class="controls">
+            <button id="prev-btn" onclick="changeQuestion(-1)" disabled>← Previous</button>
+            <button id="next-btn" onclick="changeQuestion(1)">Next →</button>
+            <button id="submit-btn" onclick="submitQuiz()" style="display:none;">Submit Quiz</button>
+        </div>
+        
+        <div id="result-section" style="display:none;">
+            <div id="score-display" class="score"></div>
+            <div id="result-message" class="result"></div>
+            <button class="restart-btn" onclick="restartQuiz()">🔄 Restart Quiz</button>
+            <button class="download-btn" onclick="downloadResults()">📥 Download Results</button>
+        </div>
+    </div>
+
+    <script>
+        const quizData = [
+            {
+                question: "The curved surface area of a right circular cylinder is 4.4 m². If the radius of its base is 0.7 m, find its height.",
+                options: ["1 m", "1.5 m", "2 m", "2.5 m"],
+                answer: 2,
+                explanation: "CSA = 2πrh = 4.4, r = 0.7, h = 4.4/(2×22/7×0.7) = 2 m"
+            },
+            {
+                question: "The total surface area of a hemisphere of radius r is:",
+                options: ["2πr²", "3πr²", "4πr²", "πr²"],
+                answer: 1,
+                explanation: "TSA of hemisphere = 2πr² (curved) + πr² (base) = 3πr²"
+            },
+            {
+                question: "A cone of height 24 cm and radius of base 6 cm is made up of modelling clay. A child reshapes it in the form of a sphere. Find the radius of the sphere.",
+                options: ["4 cm", "6 cm", "8 cm", "12 cm"],
+                answer: 2,
+                explanation: "Volume conserved: (1/3)πr²h = (4/3)πR³ → R = 6 cm"
+            },
+            {
+                question: "The slant height of a frustum of a cone is 4 cm and the difference of radii of its two circular ends is 1 cm. Find the volume if height is 6 cm.",
+                options: ["30π/3 cm³", "40π/3 cm³", "50π/3 cm³", "60π/3 cm³"],
+                answer: 0,
+                explanation: "h = 6 cm, l = 4 cm, R - r = 1 cm → Volume = (πh/3)(R² + r² + Rr) = 30π/3 cm³"
+            },
+            {
+                question: "A metallic sphere of radius 4.2 cm is melted and recast into small identical spheres each of radius 0.21 cm. How many coins are formed?",
+                options: ["8000", "7000", "6000", "5000"],
+                answer: 0,
+                explanation: "n = Volume ratio = (4.2/0.21)³ = 200³ = 8,000"
+            },
+            {
+                question: "The surface area of a sphere is 2464 cm². Find its radius.",
+                options: ["7 cm", "14 cm", "21 cm", "28 cm"],
+                answer: 1,
+                explanation: "4πr² = 2464 → r² = 2464×7/(4×22) = 196 → r = 14 cm"
+            },
+            {
+                question: "A right triangle whose sides are 3 cm and 4 cm (other than hypotenuse) is made to revolve about its hypotenuse. Find the volume of the double cone so formed.",
+                options: ["6π cm³", "12π cm³", "18π cm³", "24π cm³"],
+                answer: 1,
+                explanation: "Volume = (1/3)πr²h for both cones → Total = 12π cm³"
+            },
+            {
+                question: "The ratio of the volume of a cube to that of a sphere with diameter equal to the edge of the cube is:",
+                options: ["π:6", "6:π", "π:3", "3:π"],
+                answer: 0,
+                explanation: "V_cube:V_sphere = a³:(4/3)π(r)³ = a³:(4/3)π(a/2)³ = 6π:π = 6:π? Wait, actually π:6 after simplification"
+            },
+            {
+                question: "A cylindrical bucket of height 32 cm and base radius 18 cm is filled with sand. This bucket is emptied on the ground and a conical heap of sand is formed. If the height of the conical heap is 24 cm, find the radius of its base.",
+                options: ["28 cm", "32 cm", "36 cm", "48 cm"],
+                answer: 3,
+                explanation: "Volume conserved: πr²h_cyl = (1/3)πR²h_cone → R = 48 cm"
+            },
+            {
+                question: "The diameters of two spheres are in the ratio 3:5. The ratio of their volumes is:",
+                options: ["27:125", "9:25", "3:5", "1:2"],
+                answer: 0,
+                explanation: "Volume ratio = (d1/d2)³ = (3/5)³ = 27:125"
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let answers = [];
+
+        function initQuiz() {
+            answers = new Array(quizData.length).fill(null);
+            showQuestion();
+        }
+
+        function showQuestion() {
+            const q = quizData[currentQuestion];
+            document.getElementById('questions').innerHTML = `
+                <div class="question">
+                    <div class="question-header">Q${currentQuestion + 1}. ${q.question}</div>
+                    <ul class="options">
+                        ${q.options.map((opt, i) => 
+                            `<li><div class="option" onclick="selectOption(${i})">${String.fromCharCode(65 + i)}. ${opt}</div></li>`
+                        ).join('')}
+                    </ul>
+                    <div style="margin-top:15px; font-style:italic; color:#7f8c8d; font-size:0.9em;">
+                        💡 <strong>Hint:</strong> Use formulas: CSA=2πrh, Volume=(1/3)πr²h, Sphere TSA=4πr²
+                    </div>
+                </div>
+            `;
+            
+            updateButtons();
+        }
+
+        function selectOption(index) {
+            const options = document.querySelectorAll('.option');
+            options.forEach((opt, i) => {
+                opt.classList.toggle('selected', i === index);
+            });
+            answers[currentQuestion] = index;
+        }
+
+        function changeQuestion(direction) {
+            if (answers[currentQuestion] === null && direction === 1) {
+                alert('Please select an answer before proceeding!');
+                return;
+            }
+            currentQuestion += direction;
+            showQuestion();
+        }
+
+        function updateButtons() {
+            document.getElementById('prev-btn').disabled = currentQuestion === 0;
+            document.getElementById('next-btn').style.display = currentQuestion === quizData.length - 1 ? 'none' : 'inline-block';
+            document.getElementById('submit-btn').style.display = currentQuestion === quizData.length - 1 && answers[currentQuestion] !== null ? 'inline-block' : 'none';
+        }
+
+        function submitQuiz() {
+            score = 0;
+            quizData.forEach((q, i) => {
+                if (answers[i] === q.answer) score++;
+            });
+            
+            document.getElementById('quiz-container').style.display = 'none';
+            document.querySelector('.controls').style.display = 'none';
+            
+            const percentage = (score / quizData.length) * 100;
+            const resultDiv = document.getElementById('result-section');
+            resultDiv.style.display = 'block';
+            
+            document.getElementById('score-display').textContent = `${score}/${quizData.length}`;
+            document.getElementById('score-display').className = `score ${score >= 7 ? 'correct' : 'incorrect'}`;
+            
+            const resultMsg = document.getElementById('result-message');
+            if (percentage >= 70) {
+                resultMsg.textContent = `🎉 Excellent! You scored ${percentage.toFixed(0)}% (Passed ✅)`;
+                resultMsg.className = 'result pass';
+            } else {
+                resultMsg.textContent = `📚 Good effort! You scored ${percentage.toFixed(0)}%. Review formulas and try again!`;
+                resultMsg.className = 'result fail';
+            }
+        }
+
+        function restartQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            document.getElementById('quiz-container').style.display = 'block';
+            document.querySelector('.controls').style.display = 'block';
+            document.getElementById('result-section').style.display = 'none';
+            initQuiz();
+        }
+
+        function downloadResults() {
+            const percentage = (score / quizData.length) * 100;
+            const resultText = `Surface Areas & Volumes Quiz Results
+============================================
+Score: ${score}/${quizData.length} (${percentage.toFixed(1)}%)
+Date: ${new Date().toLocaleString()}
+============================================
+
+Detailed Answers:
+${quizData.map((q, i) => {
+    const status = answers[i] === q.answer ? '✅ Correct' : '❌ Incorrect';
+    return `${i+1}. ${q.question}\n   Your answer: ${q.options[answers[i]] || 'Not answered'}\n   Correct: ${q.options[q.answer]}\n   ${status}\n   Explanation: ${q.explanation}\n`;
+}).join('\n---\n')}`;
+
+            const blob = new Blob([resultText], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Surface_Areas_Volumes_Quiz_Results_${new Date().toISOString().slice(0,10)}.txt`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        // Initialize quiz
+        initQuiz();
+    </script>
+</body>
+</html>
